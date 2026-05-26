@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.NotificationMapper">
+
+    <insert id="insert" parameterType="com.example.entity.Notification" useGeneratedKeys="true" keyProperty="id">
+        insert into notification (user_id, user_name, user_role, title, content, type, related_id, is_read)
+        values (#{userId}, #{userName}, #{userRole}, #{title}, #{content}, #{type}, #{relatedId}, #{isRead})
+    </insert>
+
+    <delete id="deleteById">
+        delete from notification where id = #{id}
+    </delete>
+
+    <update id="updateById" parameterType="com.example.entity.Notification">
+        update notification
+        <set>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="userName != null">user_name = #{userName},</if>
+            <if test="userRole != null">user_role = #{userRole},</if>
+            <if test="title != null">title = #{title},</if>
+            <if test="content != null">content = #{content},</if>
+            <if test="type != null">type = #{type},</if>
+            <if test="relatedId != null">related_id = #{relatedId},</if>
+            <if test="isRead != null">is_read = #{isRead},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <select id="selectById" resultType="com.example.entity.Notification">
+        select * from notification where id = #{id}
+    </select>
+
+    <select id="selectAll" resultType="com.example.entity.Notification">
+        select * from notification
+        <where>
+            <if test="userId != null">and user_id = #{userId}</if>
+            <if test="userRole != null">and user_role = #{userRole}</if>
+            <if test="type != null">and type = #{type}</if>
+            <if test="isRead != null">and is_read = #{isRead}</if>
+        </where>
+        order by create_time desc
+    </select>
+
+</mapper>

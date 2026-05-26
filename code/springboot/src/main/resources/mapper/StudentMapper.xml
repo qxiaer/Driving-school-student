@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.StudentMapper">
+
+    <select id="selectAll" resultType="com.example.entity.Student">
+        select s.*, c.name as coach_name 
+        from `student` s
+        left join `coach` c on s.coach_id = c.id
+        <where>
+            <if test="name != null"> and s.name like concat('%', #{name}, '%')</if>
+            <if test="phone != null"> and s.phone like concat('%', #{phone}, '%')</if>
+            <if test="coachId != null"> and s.coach_id = #{coachId}</if>
+        </where>
+        order by s.id desc
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.Student">
+        select s.*, c.name as coach_name 
+        from `student` s
+        left join `coach` c on s.coach_id = c.id
+        where s.id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from `student` where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.Student" useGeneratedKeys="true">
+        insert into `student`(username, password, name, avatar, role, phone, id_card, car_type, progress, coach_id, subject2_fail_count, subject3_fail_count, subject3_pass_date)
+        values (#{username}, #{password}, #{name}, #{avatar}, #{role}, #{phone}, #{idCard}, #{carType}, #{progress}, #{coachId}, #{subject2FailCount}, #{subject3FailCount}, #{subject3PassDate})
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.Student">
+        update `student` 
+        set username = #{username}, password = #{password}, name = #{name}, avatar = #{avatar}, 
+            role = #{role}, phone = #{phone}, id_card = #{idCard}, car_type = #{carType}, progress = #{progress}, coach_id = #{coachId},
+            subject2_fail_count = #{subject2FailCount}, subject3_fail_count = #{subject3FailCount}, subject3_pass_date = #{subject3PassDate}
+        where id = #{id}
+    </update>
+
+</mapper>

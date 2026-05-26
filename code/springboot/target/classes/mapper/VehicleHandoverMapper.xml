@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.VehicleHandoverMapper">
+
+    <insert id="insert" parameterType="com.example.entity.VehicleHandover" useGeneratedKeys="true" keyProperty="id">
+        insert into vehicle_handover (coach_id, coach_name, vehicle_number, handover_date, handover_type, handover_time, mileage, fuel_level, vehicle_condition, damage_description, remark)
+        values (#{coachId}, #{coachName}, #{vehicleNumber}, #{handoverDate}, #{handoverType}, #{handoverTime}, #{mileage}, #{fuelLevel}, #{vehicleCondition}, #{damageDescription}, #{remark})
+    </insert>
+
+    <delete id="deleteById">
+        delete from vehicle_handover where id = #{id}
+    </delete>
+
+    <update id="updateById">
+        update vehicle_handover
+        <set>
+            <if test="vehicleNumber != null">vehicle_number = #{vehicleNumber},</if>
+            <if test="handoverDate != null">handover_date = #{handoverDate},</if>
+            <if test="handoverType != null">handover_type = #{handoverType},</if>
+            <if test="handoverTime != null">handover_time = #{handoverTime},</if>
+            <if test="mileage != null">mileage = #{mileage},</if>
+            <if test="fuelLevel != null">fuel_level = #{fuelLevel},</if>
+            <if test="vehicleCondition != null">vehicle_condition = #{vehicleCondition},</if>
+            <if test="damageDescription != null">damage_description = #{damageDescription},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <select id="selectById" resultType="com.example.entity.VehicleHandover">
+        select * from vehicle_handover where id = #{id}
+    </select>
+
+    <select id="selectAll" resultType="com.example.entity.VehicleHandover">
+        select * from vehicle_handover
+        <where>
+            <if test="coachId != null">and coach_id = #{coachId}</if>
+            <if test="vehicleNumber != null and vehicleNumber != ''">and vehicle_number = #{vehicleNumber}</if>
+            <if test="handoverDate != null and handoverDate != ''">and handover_date = #{handoverDate}</if>
+            <if test="handoverType != null and handoverType != ''">and handover_type = #{handoverType}</if>
+        </where>
+        order by handover_date desc, handover_time desc
+    </select>
+
+</mapper>

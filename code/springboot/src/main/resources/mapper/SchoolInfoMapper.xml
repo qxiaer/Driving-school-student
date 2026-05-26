@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.SchoolInfoMapper">
+
+    <insert id="insert" parameterType="com.example.entity.SchoolInfo" useGeneratedKeys="true" keyProperty="id">
+        insert into school_info (school_name, school_code, legal_person, contact_person, contact_phone, email, address,
+                                  business_license, training_license, established_date, training_area, vehicle_count,
+                                  coach_count, student_capacity, introduction, business_hours, website, logo, status)
+        values (#{schoolName}, #{schoolCode}, #{legalPerson}, #{contactPerson}, #{contactPhone}, #{email}, #{address},
+                #{businessLicense}, #{trainingLicense}, #{establishedDate}, #{trainingArea}, #{vehicleCount},
+                #{coachCount}, #{studentCapacity}, #{introduction}, #{businessHours}, #{website}, #{logo}, #{status})
+    </insert>
+
+    <delete id="deleteById">
+        delete from school_info where id = #{id}
+    </delete>
+
+    <update id="updateById" parameterType="com.example.entity.SchoolInfo">
+        update school_info
+        <set>
+            <if test="schoolName != null">school_name = #{schoolName},</if>
+            <if test="schoolCode != null">school_code = #{schoolCode},</if>
+            <if test="legalPerson != null">legal_person = #{legalPerson},</if>
+            <if test="contactPerson != null">contact_person = #{contactPerson},</if>
+            <if test="contactPhone != null">contact_phone = #{contactPhone},</if>
+            <if test="email != null">email = #{email},</if>
+            <if test="address != null">address = #{address},</if>
+            <if test="businessLicense != null">business_license = #{businessLicense},</if>
+            <if test="trainingLicense != null">training_license = #{trainingLicense},</if>
+            <if test="establishedDate != null">established_date = #{establishedDate},</if>
+            <if test="trainingArea != null">training_area = #{trainingArea},</if>
+            <if test="vehicleCount != null">vehicle_count = #{vehicleCount},</if>
+            <if test="coachCount != null">coach_count = #{coachCount},</if>
+            <if test="studentCapacity != null">student_capacity = #{studentCapacity},</if>
+            <if test="introduction != null">introduction = #{introduction},</if>
+            <if test="businessHours != null">business_hours = #{businessHours},</if>
+            <if test="website != null">website = #{website},</if>
+            <if test="logo != null">logo = #{logo},</if>
+            <if test="status != null">status = #{status},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <select id="selectById" resultType="com.example.entity.SchoolInfo">
+        select * from school_info where id = #{id}
+    </select>
+
+    <select id="selectAll" resultType="com.example.entity.SchoolInfo">
+        select * from school_info
+        <where>
+            <if test="schoolName != null and schoolName != ''">and school_name like concat('%', #{schoolName}, '%')</if>
+            <if test="status != null and status != ''">and status = #{status}</if>
+        </where>
+        order by id desc
+    </select>
+
+</mapper>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.CourseScheduleMapper">
+
+    <insert id="insert" parameterType="com.example.entity.CourseSchedule" useGeneratedKeys="true" keyProperty="id">
+        insert into course_schedule (coach_id, coach_name, course_name, course_type, course_date, start_time, end_time, location, max_students, enrolled_students, course_content, status, remark)
+        values (#{coachId}, #{coachName}, #{courseName}, #{courseType}, #{courseDate}, #{startTime}, #{endTime}, #{location}, #{maxStudents}, #{enrolledStudents}, #{courseContent}, #{status}, #{remark})
+    </insert>
+
+    <delete id="deleteById">
+        delete from course_schedule where id = #{id}
+    </delete>
+
+    <update id="updateById">
+        update course_schedule
+        <set>
+            <if test="coachId != null">coach_id = #{coachId},</if>
+            <if test="coachName != null">coach_name = #{coachName},</if>
+            <if test="courseName != null">course_name = #{courseName},</if>
+            <if test="courseType != null">course_type = #{courseType},</if>
+            <if test="courseDate != null">course_date = #{courseDate},</if>
+            <if test="startTime != null">start_time = #{startTime},</if>
+            <if test="endTime != null">end_time = #{endTime},</if>
+            <if test="location != null">location = #{location},</if>
+            <if test="maxStudents != null">max_students = #{maxStudents},</if>
+            <if test="enrolledStudents != null">enrolled_students = #{enrolledStudents},</if>
+            <if test="courseContent != null">course_content = #{courseContent},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <select id="selectById" resultType="com.example.entity.CourseSchedule">
+        select * from course_schedule where id = #{id}
+    </select>
+
+    <select id="selectAll" resultType="com.example.entity.CourseSchedule">
+        select * from course_schedule
+        <where>
+            <if test="id != null">and id = #{id}</if>
+            <if test="coachId != null">and coach_id = #{coachId}</if>
+            <if test="coachName != null and coachName != ''">and coach_name like concat('%', #{coachName}, '%')</if>
+            <if test="courseName != null and courseName != ''">and course_name like concat('%', #{courseName}, '%')</if>
+            <if test="courseType != null and courseType != ''">and course_type = #{courseType}</if>
+            <if test="courseDate != null and courseDate != ''">and course_date = #{courseDate}</if>
+            <if test="status != null and status != ''">and status = #{status}</if>
+        </where>
+        order by course_date desc, start_time desc
+    </select>
+
+</mapper>
